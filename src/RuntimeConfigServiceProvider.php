@@ -6,23 +6,10 @@ use Illuminate\Support\ServiceProvider;
 
 class RuntimeConfigServiceProvider extends ServiceProvider
 {
-    /**
-     * Bootstrap the application services.
-     *
-     * @return void
-     */
-    public function boot()
+    public function register(): void
     {
-        //
-    }
-
-    /**
-     * Register the application services.
-     *
-     * @return void
-     */
-    public function register()
-    {
-        //
+        // One store for the facade, the helper and injection; scoped, so Octane requests and
+        // queue jobs start empty.
+        $this->app->scoped(RuntimeConfig::class);
     }
 }

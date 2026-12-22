@@ -1,21 +1,19 @@
 <?php
 
-use Stepanenko3\LaravelRuntimeConfig\Facades\RuntimeConfig;
+use Stepanenko3\LaravelRuntimeConfig\RuntimeConfig;
 
 if (!function_exists('runtime_config')) {
     /**
-     * runtime_config
-     *
-     * @param  string|null $key
-     * @param  string|null $default
-     * @return mixed
+     * Get a runtime config value (or all of them).
      */
-    function runtime_config(string|null $key = null, string|null $default = null)
+    function runtime_config(?string $key = null, mixed $default = null): mixed
     {
+        $config = app(RuntimeConfig::class);
+
         if ($key === null) {
-            return RuntimeConfig::all();
+            return $config->all();
         }
 
-        return RuntimeConfig::get($key, $default);
+        return $config->get($key, $default);
     }
 }
