@@ -10,8 +10,8 @@ Runtime config based on collection for Laravel
 
 ## Requirements
 
-- `php: >=8.0`
-- `laravel/framework: ^9.0`
+- `php: ^8.2`
+- `laravel/framework: ^12.0|^13.0`
 
 ## Installation
 
@@ -31,7 +31,15 @@ RuntimeConfig::putMany([
 
 RuntimeConfig::get('demo'); // result: 100
 runtime_config('demo'); // result: 100
+runtime_config('missing', []); // the default can be any value
+runtime_config(); // all values
+
+// The same store can be injected:
+public function handle(\Stepanenko3\LaravelRuntimeConfig\RuntimeConfig $config) { ... }
 ```
+
+Values live for the current request, job or command: the store is a scoped binding, so with Octane or a
+queue worker every request and job starts empty.
 
 ## Credits
 

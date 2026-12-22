@@ -8,8 +8,14 @@
     ],
     "license": "MIT",
     "require": {
-        "php": ">=8.0",
-        "laravel/framework": ">=9.0"
+        "php": "^8.2",
+        "illuminate/support": "^12.0|^13.0"
+    },
+    "require-dev": {
+        "orchestra/testbench": "^10.0|^11.0",
+        "phpstan/phpstan": "^2.1",
+        "phpunit/phpunit": "^11.0|^12.0|^13.0",
+        "tightenco/duster": "^3.0"
     },
     "autoload": {
         "psr-4": {
@@ -18,6 +24,11 @@
         "files": [
             "src/helpers.php"
         ]
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Stepanenko3\\LaravelRuntimeConfig\\Tests\\": "tests/"
+        }
     },
     "extra": {
         "laravel": {
@@ -28,5 +39,11 @@
                 "RuntimeConfig": "Stepanenko3\\LaravelRuntimeConfig\\Facades\\RuntimeConfig"
             }
         }
+    },
+    "scripts": {
+        "test": "phpunit"
+    },
+    "config": {
+        "sort-packages": true
     }
 }
